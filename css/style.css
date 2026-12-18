@@ -407,3 +407,119 @@ section {
     font-size: 34px;
   }
 }
+
+/* =========================
+   WORKS SECTION
+========================= */
+
+.works {
+  padding: 140px 10%;
+  background: #111722;
+  color: #f5f7fc;
+}
+
+.section-heading {
+  margin-bottom: 65px;
+}
+
+.section-label {
+  color: #8bb9ed;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.section-heading h2 span {
+  color: #8bb9ed;
+}
+
+.section-description {
+  color: #aab5c5;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+}
+
+.project-card {
+  background: #192331;
+  border: 1px solid #303d4e;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: #8bb9ed;
+}
+
+.project-image {
+  height: 300px;
+  display: flex;
+  align-items: flex-end;
+  padding: 25px;
+  background: linear-gradient(135deg, #263c59, #111722);
+}
+
+.project-image span {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #d7e6f8;
+}
+
+.train-image {
+  background: linear-gradient(135deg, #354653, #111722);
+}
+
+.project-info {
+  padding: 30px;
+}
+
+.project-category {
+  color: #8bb9ed;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.project-info h3 {
+  font-size: 27px;
+  letter-spacing: 2px;
+  margin: 15px 0;
+}
+
+.project-info > p:not(.project-category) {
+  color: #aab5c5;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #8bb9ed;
+}
+
+@media (max-width: 768px) {
+  .works {
+    padding: 90px 7%;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-image {
+    height: 220px;
+  }
+}
