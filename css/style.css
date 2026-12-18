@@ -1,145 +1,409 @@
 
 /* =========================
-   基本設定
+   BASE
 ========================= */
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 body {
-    background: #10131a;
-    color: #ffffff;
-    font-family: "Noto Sans JP", sans-serif;
-    line-height: 1.8;
+  background: #10131a;
+  color: #f4f6fa;
+  font-family: Arial, "Noto Sans JP", sans-serif;
+  line-height: 1.7;
 }
 
 a {
-    color: inherit;
-    text-decoration: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+section {
+  scroll-margin-top: 90px;
 }
 
 /* =========================
-   ヘッダー
+   HEADER
 ========================= */
 
-header {
-    width: 100%;
-    padding: 25px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #151a23;
-    border-bottom: 1px solid #303846;
+.header {
+  width: 100%;
+  height: 90px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #151a23;
+  border-bottom: 1px solid #303744;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-header h1 {
-    font-size: 28px;
-    letter-spacing: 4px;
+.logo {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 5px;
 }
 
-nav {
-    display: flex;
-    gap: 35px;
+.nav {
+  display: flex;
+  gap: 40px;
 }
 
-nav a {
-    color: #b8c1d1;
-    transition: 0.3s;
+.nav a {
+  font-size: 14px;
+  color: #c3cbd7;
+  transition: color 0.3s;
 }
 
-nav a:hover {
-    color: #ffffff;
+.nav a:hover {
+  color: #ffffff;
 }
 
 /* =========================
-   メインビジュアル
+   HERO
 ========================= */
 
 .hero {
-    min-height: 650px;
-    padding: 180px 10%;
-    display: flex;
+  min-height: 720px;
+  height: calc(100vh - 90px);
+  max-height: 1000px;
+  padding: 0 10%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 75% 45%,
+      rgba(45, 72, 105, 0.25),
+      transparent 55%
+    ),
+    linear-gradient(135deg, #0d1420, #151d2b);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow,
+.category,
+.section-number {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #9eb6d2;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 90px);
+  line-height: 1.2;
+  letter-spacing: 3px;
+  margin: 35px 0;
+  font-weight: 800;
+}
+
+.hero-message {
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: #c7d5e6;
+}
+
+.scroll-link {
+  display: inline-flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 65px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #8199b4;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.scroll-link span {
+  font-size: 18px;
+}
+
+.hero-number {
+  position: absolute;
+  right: 8%;
+  bottom: 50px;
+  color: #71849d;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+/* =========================
+   COMMON SECTION
+========================= */
+
+.section {
+  padding: 120px 10%;
+}
+
+.section-heading {
+  margin-bottom: 60px;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: 3px;
+  margin: 10px 0;
+}
+
+.section-heading > p:last-child {
+  color: #aab5c4;
+  font-size: 14px;
+}
+
+/* =========================
+   GAME PROJECTS
+========================= */
+
+.works {
+  background: #151b26;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.project-card {
+  background: #1c2532;
+  border: 1px solid #303d4d;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: #8da8c7;
+}
+
+.project-image {
+  height: 260px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-end;
+  background:
+    linear-gradient(135deg, #263c55, #111b2a);
+}
+
+.project-image.train {
+  background:
+    linear-gradient(135deg, #384353, #172331);
+}
+
+.project-image span,
+.model-image span {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #d4dfeb;
+}
+
+.project-info {
+  padding: 30px;
+}
+
+.project-info h3 {
+  font-size: 26px;
+  letter-spacing: 2px;
+  margin: 12px 0;
+}
+
+.project-info > p:not(.category) {
+  color: #aeb9c8;
+  font-size: 14px;
+  min-height: 50px;
+}
+
+.project-status {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 5px 12px;
+  border: 1px solid #53677e;
+  color: #a9bed7;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   3D MODELING
+========================= */
+
+.modeling {
+  background: #101722;
+}
+
+.model-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background: #1b2634;
+  border: 1px solid #344253;
+}
+
+.model-image {
+  min-height: 350px;
+  padding: 25px;
+  display: flex;
+  align-items: flex-end;
+  background: linear-gradient(135deg, #303c4b, #131d29);
+}
+
+.model-info {
+  padding: 45px;
+  align-self: center;
+}
+
+.model-info h3 {
+  font-size: 26px;
+  margin: 15px 0;
+  letter-spacing: 1px;
+}
+
+.model-info p:last-child {
+  color: #b0bdcc;
+  font-size: 14px;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile {
+  background: #151b26;
+}
+
+.profile-content {
+  max-width: 750px;
+  padding: 40px;
+  border-left: 2px solid #718eae;
+  background: #1c2532;
+}
+
+.profile-content h3 {
+  font-size: 34px;
+  letter-spacing: 4px;
+}
+
+.profile-role {
+  margin: 5px 0 25px;
+  color: #9eb6d2;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.profile-content p:last-child {
+  color: #b9c4d1;
+  font-size: 14px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  padding: 50px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0b1018;
+  color: #8493a5;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.footer p {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+  .header {
+    height: 75px;
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .nav {
+    gap: 15px;
+  }
+
+  .nav a {
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: 600px;
+    height: calc(100vh - 75px);
+    padding: 0 7%;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+    letter-spacing: 0;
+  }
+
+  .hero-message {
+    font-size: 16px;
+  }
+
+  .section {
+    padding: 80px 7%;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .model-card {
+    grid-template-columns: 1fr;
+  }
+
+  .model-image {
+    min-height: 250px;
+  }
+
+  .model-info {
+    padding: 30px;
+  }
+
+  .footer {
     flex-direction: column;
-    justify-content: center;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(10, 15, 25, 0.95),
-            rgba(10, 15, 25, 0.35)
-        ),
-        linear-gradient(135deg, #26364d, #10131a);
+    gap: 15px;
+  }
 }
 
-.hero h2 {
-    font-size: clamp(38px, 7vw, 76px);
-    letter-spacing: 3px;
-    margin: 15px 0;
-}
+@media (max-width: 420px) {
 
-.hero p {
-    color: #b8c1d1;
-    font-size: 18px;
-}
+  .nav {
+    gap: 10px;
+  }
 
-/* =========================
-   各セクション
-========================= */
+  .nav a {
+    font-size: 9px;
+  }
 
-section:not(.hero) {
-    padding: 100px 10%;
-    border-bottom: 1px solid #303846;
-}
-
-section h2 {
-    font-size: 32px;
-    margin-bottom: 20px;
-    letter-spacing: 2px;
-}
-
-section:not(.hero) p {
-    color: #b8c1d1;
-}
-
-/* =========================
-   フッター
-========================= */
-
-footer {
-    padding: 35px;
-    text-align: center;
-    color: #8994a5;
-    background: #151a23;
-    font-size: 14px;
-}
-
-/* =========================
-   スマートフォン対応
-========================= */
-
-@media (max-width: 700px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav {
-        gap: 15px;
-        font-size: 13px;
-    }
-
-    .hero {
-        min-height: 500px;
-        padding: 100px 8%;
-    }
-
-    section:not(.hero) {
-        padding: 70px 8%;
-    }
+  .hero h1 {
+    font-size: 34px;
+  }
 }
