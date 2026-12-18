@@ -523,3 +523,78 @@ section {
     height: 220px;
   }
 }
+
+/* =========================
+   COMMON SECTION
+========================= */
+
+.section,
+.works {
+  padding: 140px 10%;
+  color: #f5f7fc;
+}
+
+.section-heading {
+  margin-bottom: 65px;
+}
+
+.section-heading h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: 3px;
+}
+
+.section-heading h2 span {
+  color: #8bb9ed;
+}
+
+/* =========================
+   3D MODELING
+========================= */
+
+.modeling {
+  background: #151e2b;
+}
+
+.robot-image {
+  background: linear-gradient(135deg, #414d5d, #111722);
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile {
+  background: #0e1520;
+}
+
+.profile-content {
+  max-width: 750px;
+  line-height: 2;
+}
+
+.profile-content h3 {
+  font-size: 36px;
+  letter-spacing: 5px;
+}
+
+.profile-role {
+  color: #8bb9ed;
+  letter-spacing: 2px;
+}
+
+.profile-description {
+  color: #aab5c5;
+  margin-top: 30px;
+  line-height: 2.2;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .section,
+  .works {
+    padding: 90px 7%;
+  }
+}
